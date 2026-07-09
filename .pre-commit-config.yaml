@@ -3,13 +3,13 @@ repos:
     hooks:
       - id: linter
         name: Run linter
-        entry: make lint
+        entry: make lint-backend
         language: system
         types: [python]
 
       - id: tests
         name: Run tests
-        entry: make test
+        entry: make test-backend
         language: system
         types: [python]
         pass_filenames: false

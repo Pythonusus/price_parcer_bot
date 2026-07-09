@@ -1,0 +1,85 @@
+# Include any files or directories that you don't want to be copied to your
+# container here (e.g., local build artifacts, temporary files, etc.).
+#
+# For more help, visit the .dockerignore file reference guide at
+# https://docs.docker.com/go/build-context-dockerignore/
+
+# ===== DEVELOPMENT & BUILD ARTIFACTS =====
+
+# Git repository
+.git/
+.gitignore
+.gitattributes
+
+# Docker files
+Dockerfile*
+.dockerignore
+docker-compose*
+compose.y*ml
+
+# Documentation
+README.md
+LICENSE
+
+# CI/CD files
+.github/
+.pre-commit-config.yaml
+
+# Editor files
+.vscode/
+.idea/
+**/.DS_Store
+
+# Sqlite database
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== BACKEND EXCLUSIONS =====
+
+# Python cache and build artifacts
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/.pytest_cache/
+**/.ruff_cache/
+**/.coverage
+**/coverage/
+**/htmlcov/
+
+# Python virtual environments
+**/.venv/
+**/venv/
+**/env/
+
+# Python build artifacts
+**/build/
+**/dist/
+**/*.egg-info/
+
+# Backend development files
+backend/tests/
+backend/dev_scripts/
+backend/manage.py
+backend/data/
+backend/attachments/
+
+# ===== ENVIRONMENT & SECRETS =====
+
+# Environment files (use docker-compose env instead)
+.env
+.env.*
+!.env.example
+
+# ===== TEMPORARY FILES =====
+
+# OS temporary files
+**/tmp/
+**/temp/
+**/*.tmp
+**/*.temp
+
+# Application logs
+**/app_logs/
+**/logs/
+**/*.log

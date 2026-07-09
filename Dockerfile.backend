@@ -1,0 +1,43 @@
+FROM python:3.14-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+# Adding virtual environment to PATH to run commands
+# Otherwise you would need to use uv in production image too.
+ENV PATH="/provider_parser_bot/backend/.venv/bin:${PATH}"
+
+# Copy uv binary from official image
+COPY --from=ghcr.io/astral-sh/uv:0.8.11 /uv /usr/local/bin/uv
+
+WORKDIR /provider_parser_bot
+
+# System dependencies for building Python packages (e.g. pyicu)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    pkg-config \
+    libicu-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy dependency files first for better caching
+COPY backend/pyproject.toml backend/uv.lock ./backend/
+
+# Install backend production dependencies
+RUN cd backend && uv sync --no-dev
+
+# Copy backend code
+COPY backend/ ./backend/
+
+# Install playwright chromium headless browser
+RUN uv run playwright install chromium --only-shell --with-deps --force
+
+# Run as non-root user
+RUN groupadd --gid 1001 appgroup && \
+    useradd --uid 1001 --gid appgroup --create-home appuser && \
+    chown -R appuser:appgroup /provider_parser_bot
+
+USER appuser
+
+EXPOSE ${PORT:-8080}
+
+# Start backend from backend directory to preserve relative log paths
+CMD ["sh", "-c", "cd backend && python main.py"]

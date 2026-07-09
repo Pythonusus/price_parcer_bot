@@ -1,23 +1,36 @@
 [project]
-name = "python_uv_ruff_template"
+name = "provider_parser_backend"
 version = "0.1.0"
-description = "Simple template for python project with uv and ruff"
+description = "Parses internet providers pages for updates for my gf's job tasks"
 readme = "README.md"
 authors = [{ name = "Petr Malafeev", email = "malafeevpa@yandex.ru" }]
 
 requires-python = "==3.14.*"
-dependencies = []
+    dependencies = [
+        "aiosqlite>=0.22.1",
+        "alembic>=1.18.5",
+        "asyncpg>=0.31.0",
+        "beautifulsoup4>=4.15.0",
+        "dateparser>=1.4.1",
+        "fastapi[standard]>=0.139.0",
+        "normality>=3.1.0",
+        "playwright>=1.61.0",
+        "pydantic>=2.13.4",
+        "python-dotenv>=1.2.2",
+        "sqlalchemy>=2.0.51",
+        "undetected-playwright>=0.3.0",
+]
 
-[dependency-groups]
-dev = [
-    "pre-commit>=4.2.0",
-    "pytest>=8.3.5",
-    "pytest-cov>=6.1.1",
-    "ruff>=0.11.8",
+    [dependency-groups]
+    dev = [
+        "pre-commit>=4.2.0",
+        "pytest>=8.3.5",
+        "pytest-cov>=6.1.1",
+        "ruff>=0.11.8",
 ]
 
 [project.urls]
-repository = "https://github.com/Pythonusus/python_uv_ruff_template.git"
+repository = "https://github.com/Pythonusus/provider_parser_bot.git"
 
 [tool.ruff]
 line-length = 80
@@ -29,6 +42,7 @@ exclude = [
     "*.egg-info",
     "build",
     "dist",
+    "migrations",
 ]
 
 [tool.ruff.lint]
